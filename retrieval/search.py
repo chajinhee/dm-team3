@@ -1,8 +1,6 @@
 """세 검색 방식의 Top-5와 Recall@5 및 시간 비교.
 
 담당: 보안 B (공통 모듈은 통합 담당 검토 대상).
-작성 지원: BAZE Mindlogic; 팀원 검토 및 작성자 실명은 PR 전 기입.
-보고서: 3.7·4.3·5.5절. 강의자료 쪽 번호는 확인 후 기입.
 """
 import time
 import numpy as np
