@@ -155,8 +155,8 @@ git push -u origin refactor/detection
 
 ## 7. 통합 마무리 (통합 담당)
 
-- [ ] `README.md` 하나로 합치기 (팀원 README 의 데이터·누출·레이블 설명 + 보안A README 의 실행 명령)
-- [ ] `requirements.txt` 하나로 합치기. 팀이 쓰는 Python 버전 명시 (현재 3.13.0 / numpy 2.3.5 / pandas 2.2.3 과 3.14.4 / 2.5.5 / 3.1.1 두 환경). 다운로드에 `requests` 를 계속 쓰면 포함
+- [x] `README.md` 하나로 합치기 (팀원 README 의 데이터·누출·레이블 설명 + 보안A README 의 실행 명령)
+- [x] `requirements.txt` 하나로 합치기. 팀이 쓰는 Python 버전 명시 (현재 3.13.0 / numpy 2.3.5 / pandas 2.2.3 과 3.14.4 / 2.5.5 / 3.1.1 두 환경). 다운로드에 `requests` 를 계속 쓰면 포함
 - [ ] `.gitignore` 합치기 (`review.jpg`, `results_before/` 추가)
 - [ ] 보안B 환경(Python 3.13)에서 보안A 테스트·실험도 실행해 교차 확인
 - [ ] 보고서 3.6·4.3·5.3·5.4절과 요약·결론의 Apriori/PCY 문장을 `docs/report_securityA_draft.md` 기준으로 교체
@@ -205,9 +205,19 @@ test1 = load_split(DATA, "test1", columns=train.columns)    # test1 + label-test
 
 **보안A (차진희)**
 - [x] `patterns/` 4개 모듈, `experiments/run_patterns.py`, 테스트 38개, 결과·그림 (완료)
-- [ ] `HAI_Project/run.py` 의 `mine_pairs`·규칙 부분 삭제 (다른 파트 정리 후 함께)
+- [x] `HAI_Project/run.py` 의 `mine_pairs`·규칙 부분 삭제 (다른 파트 정리 후 함께)
 - [ ] 보고서 보안A 절 교체 문장 전달
 
 **마무리 (차진희)**
-- [ ] `HAI_Project/` 폴더 삭제
+- [x] `HAI_Project/` 폴더 삭제
 - [ ] 7절 통합 마무리
+
+## 9. 통합 정리 결과 (2026-11-29, `chore/integration`)
+
+- **v1 탐지는 지우지 않고 옮겼어요.** 강의식 PCA(PCA-0.99)·K-means(K-means-16)·Z-score 결과는 원본 `run.py` 로만 재현됐기 때문이에요. 탐지 부분만 `experiments/run_detection_v1.py` 로 옮기고(계산 코드 변경 없음), 결과는 `results/detection_v1/` 에 두었어요. 원본 `run.py` 결과와 탐지 결과 11개 파일이 같음을 `tools.compare_results` 로 확인했어요 (`summary.json` 은 지운 패턴·검색 키만 다름).
+- `run.py` 의 Apriori/PCY·MinHash/LSH 부분과 옛 결과(`pair_mining.csv`, `frozen_rules.csv`, `retrieval_queries.csv`)는 `patterns/`, `retrieval/` 과 중복이라 삭제했어요.
+- `test_pipeline.py` 의 탐지 테스트 5개는 `tests/test_detection_v1.py` 로 옮기고, 나머지(PCY·MinHash·창)는 기존 테스트가 대신해요.
+- 옛 보고서 초안·그림·참고문헌·제출 체크리스트는 `report/draft_v1/`, 원본 AI 사용 기록은 `docs/AI_USE_HAI_Project_original.md` 로 옮겼어요.
+- `build_report.py`·`figures.py` 는 삭제한 옛 결과를 읽어야 돌아가서 함께 삭제했어요. 필요하면 commit `5fa0eae` 에서 꺼내 쓸 수 있어요.
+- `requirements-detection.txt` 는 `requirements.txt` 로 합쳤어요.
+

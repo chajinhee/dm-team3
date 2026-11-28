@@ -92,7 +92,7 @@
     "PCA": {
       "model": "PCA-0.99",
       "quantile": 0.975,
-      "threshold": 0.1176501292143942,
+      "threshold": 0.11765012921439766,
       "variance": 0.99,
       "rank": 32,
       "precision": 0.9408521303258145,
@@ -154,7 +154,7 @@
     {
       "model": "PCA",
       "setting": "PCA-0.99",
-      "threshold": 0.1176501292143942,
+      "threshold": 0.11765012921439766,
       "precision": 0.7787356321839081,
       "recall": 0.2902534808996787,
       "f1": 0.42288686605981796,
@@ -209,75 +209,8 @@
       "false_positive_seconds_per_normal_hour": 0.0
     }
   ],
-  "patterns": [
-    {
-      "algorithm": "Apriori-pairs",
-      "support": 0.01,
-      "median_ms": 8.459500037133694,
-      "candidates": 714,
-      "frequent_pairs": 323,
-      "frequent_items": 49
-    },
-    {
-      "algorithm": "PCY",
-      "support": 0.01,
-      "median_ms": 20.052700070664287,
-      "candidates": 463,
-      "frequent_pairs": 323,
-      "frequent_items": 49
-    },
-    {
-      "algorithm": "Apriori-pairs",
-      "support": 0.02,
-      "median_ms": 7.932200096547604,
-      "candidates": 586,
-      "frequent_pairs": 188,
-      "frequent_items": 41
-    },
-    {
-      "algorithm": "PCY",
-      "support": 0.02,
-      "median_ms": 19.222100032493472,
-      "candidates": 298,
-      "frequent_pairs": 188,
-      "frequent_items": 41
-    },
-    {
-      "algorithm": "Apriori-pairs",
-      "support": 0.05,
-      "median_ms": 6.185899954289198,
-      "candidates": 176,
-      "frequent_pairs": 70,
-      "frequent_items": 20
-    },
-    {
-      "algorithm": "PCY",
-      "support": 0.05,
-      "median_ms": 24.3798999581486,
-      "candidates": 95,
-      "frequent_pairs": 70,
-      "frequent_items": 20
-    }
-  ],
-  "rule_count": 10,
-  "window_seconds": 60,
-  "dev_windows": 900,
-  "test_windows": 3840,
-  "empty_dev_windows": 0,
-  "empty_test_windows": 0,
-  "retrieval": {
-    "minhash_recall5": 0.6410000000000001,
-    "lsh_recall5": 0.43200000000000005,
-    "exact_ms": 1.122240002732724,
-    "minhash_ms": 0.2800764993298799,
-    "lsh_ms": 0.11686849989928305,
-    "candidates": 22.585,
-    "queries": 200,
-    "gallery": 900,
-    "index_build_s": 0.04261690005660057
-  },
-  "runtime_s": 25.789994299877435,
-  "python": "3.13.0",
-  "numpy": "2.3.5",
-  "pandas": "2.2.3"
+  "runtime_s": 29.711472800001502,
+  "python": "3.14.4",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1"
 }

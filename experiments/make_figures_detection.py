@@ -31,8 +31,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("results/detection"))
     parser.add_argument(
-        "--baseline-summary", type=Path, default=Path("HAI_Project/results/summary.json"),
-        help="원본 HAI_Project/run.py가 저장한 summary.json",
+        "--baseline-summary", type=Path, default=Path("results/detection_v1/summary.json"),
+        help="v1 실행기(experiments/run_detection_v1.py)가 저장한 summary.json",
     )
     args = parser.parse_args()
     folder = args.out / "figures"

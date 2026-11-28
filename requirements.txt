@@ -1,2 +1,6 @@
-numpy>=2.3
-pandas>=2.2
+# 팀 전체 실행 환경 (세 파트 공통). Python 3.14.4, Windows 11 에서 전체 재현 확인.
+numpy==2.5.5
+pandas==3.1.1
+matplotlib==3.11.2
+# 탐지 파트의 원자료 다운로드(python -m experiments.run_detection --stage fetch)에만 필요
+requests>=2.31,<3
