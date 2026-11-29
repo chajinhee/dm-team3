@@ -60,7 +60,7 @@ data/                        원본 데이터 (저장소에 포함하지 않음,
 | `hai-test2.csv`, `label-test2.csv` | 전체 (최종 평가·검색 질의) |
 | `hai-train2.csv`, `hai-train4.csv` | 탐지 v6 만 |
 
-- 원본은 재배포하지 않습니다. 파일별 SHA-256 은 `common/config.py` 와 [docs/DATA_HAI.md](docs/DATA_HAI.md) 에 있고, 코드가 읽을 때마다 대조합니다.
+- 원본은 재배포하지 않습니다. 파일별 SHA-256 은 `common/hashes.py` 와 [docs/DATA_HAI.md](docs/DATA_HAI.md) 에 있고, 코드가 읽을 때마다 대조합니다.
 - `label-test2.csv` 는 timestamp 가 분 단위로만 기록되어 있어 timestamp 로 합칠 수 없습니다. 코드는 행 수, 분 단위 시각, 1초 연속성을 검사한 뒤 행 순서로 대응시킵니다 (`common/data.py`).
 
 7개 파일 모두 받기 (약 600 MB, 해시 확인 포함):

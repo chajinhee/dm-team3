@@ -188,7 +188,7 @@ train = load_split(DATA, "train1")                          # hai-train1.csv 만
 test1 = load_split(DATA, "test1", columns=train.columns)    # test1 + label-test1 만 읽음 (test2 는 열지 않음)
 # test1.values (54000, 86), test1.labels (0/1), test1.timestamps, test1.manifest
 ```
-`load_split` 은 기본으로 SHA-256 을 `common.config.HAI_SHA256` (train1·2·4, test1·2, 레이블) 과 대조해요. 개발 단계에서 test2 를 건드리지 않아야 하는 코드는 `load_split` 을 쓰면 돼요.
+`load_split` 은 기본으로 SHA-256 을 `common.hashes.HAI_SHA256` (train1·2·4, test1·2, 레이블) 과 대조해요. 개발 단계에서 test2 를 건드리지 않아야 하는 코드는 `load_split` 을 쓰면 돼요.
 `HAI_Project/run.py` 는 레포 최상위를 import 경로에 추가해 둬서, 정리 기간 동안 `python HAI_Project/run.py ...` 로 그대로 실행돼요.
 
 **전자공학 (`detection/`, `experiments/run_detection.py`)**
@@ -220,4 +220,4 @@ test1 = load_split(DATA, "test1", columns=train.columns)    # test1 + label-test
 - 옛 보고서 초안·그림·참고문헌·제출 체크리스트는 `report/draft_v1/`, 원본 AI 사용 기록은 `docs/AI_USE_HAI_Project_original.md` 로 옮겼어요.
 - `build_report.py`·`figures.py` 는 삭제한 옛 결과를 읽어야 돌아가서 함께 삭제했어요. 필요하면 commit `5fa0eae` 에서 꺼내 쓸 수 있어요.
 - `requirements-detection.txt` 는 `requirements.txt` 로 합쳤어요.
-
+- **탐지 v6 동결 오류 수정.** PR #6 에서 해시 표를 `common/config.py` 에 넣으면서, 탐지 v6 가 동결 검사하는 파일 내용이 바뀌어 `run_detection --stage final` 이 "개발 동결 이후 코드·스키마가 변경됐다" 로 멈췄어요. 해시 표를 `common/hashes.py` 로 옮기고 `config.py` 를 동결 당시 내용(commit `c5e7960`)으로 되돌렸어요. 개발 단계 재실행 결과 `selection.json` 이 커밋된 것과 같고, final 단계가 동결 검사를 통과함을 확인했어요.
