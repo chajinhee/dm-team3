@@ -135,6 +135,8 @@ python -m experiments.run_retrieval --data data --out results/retrieval
 | 팀 원본 코드·보고서 초안 (`HAI_Project/`, 2026-11-16) | BAZE Mindlogic Super Agent | [docs/AI_USE_HAI_Project_original.md](docs/AI_USE_HAI_Project_original.md) |
 | 이상 탐지 | OpenAI Codex | [docs/AI_USE_detection.md](docs/AI_USE_detection.md) |
 | 패턴 해석, 공통 모듈, 통합 정리 | Anthropic Claude Code (claude-opus-5-5) | [docs/AI_USE_apriori_pcy.md](docs/AI_USE_apriori_pcy.md) |
-| 사례 검색 | [보안B 입력] | [보안B 입력: docs/AI_USE_retrieval.md] |
+| 사례 검색 | Claude Opus 5.5, GPT-6.2 Astra | 아래 문단, [docs/SECURITY_B_VERIFY.md](docs/SECURITY_B_VERIFY.md) |
+
+보안B 파트는 Claude Opus 5.5와 GPT-6.2 Astra의 도움을 받았습니다 (2026-11-20~27). 60초 시간 창과 HIGH, LOW 항목 집합을 구성하는 방법을 정리하고, 정확 Jaccard·MinHash·LSH 검색 코드의 초안 작성에 AI를 사용했습니다. 원본 run.py를 확보하는 방법과 검색 결과 비교 절차는 [보안 B 검증 문서](docs/SECURITY_B_VERIFY.md)에 정리했습니다.
 
 각 기록에 AI 가 한 일, 영향받은 파일, 사람이 검증한 내용을 적었습니다. 최종 제출 내용에 대한 책임은 팀에 있습니다.
