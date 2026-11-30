@@ -1,6 +1,6 @@
 # PCA와 K-means 코드의 AI 사용 기록
 
-OpenAI Codex를 사용해 원본 HAI_Project 코드의 감사, v2~v6 실험 설계와 실행, 코드 작성, 탐지 모듈 분리, 주석과 그래프 및 해석을 작성했다. 이번 분리 작업에는 현재 세션 모델 gpt-6.1-sol을 사용했다. 이전 실험은 원본 AI_USE.md에 기록된 모델과 도구를 사용했다.
+OpenAI Codex를 사용해 원본 HAI_Project 코드의 감사, v2~v6 실험 설계와 실행, 코드 작성, 탐지 모듈 분리, 주석과 그래프 및 해석을 작성했다. 이번 분리 작업에는 현재 세션 모델 gpt-6.1-sol을 사용했다. 이전 실험은 원본 AI_USE.md(통합 후 `docs/AI_USE_HAI_Project_original.md`)에 기록된 모델과 도구를 사용했다.
 
 | 파일 | 작성 지원 범위 |
 |---|---|

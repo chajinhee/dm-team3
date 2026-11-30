@@ -121,7 +121,7 @@ DATA = Path("data")
 @unittest.skipUnless((DATA / "hai-test1.csv").exists(), "실제 HAI 데이터가 data/ 에 없으면 건너뜀")
 class TestRealData(unittest.TestCase):
     def test_real_test1_hash_and_shape(self):
-        # 실제 파일의 SHA-256 이 common.config.HAI_SHA256 과 같은지까지 확인한다
+        # 실제 파일의 SHA-256 이 common.hashes.HAI_SHA256 과 같은지까지 확인한다
         split = load_split(DATA, "test1")
         self.assertEqual(split.values.shape, (54000, 86))
         self.assertAlmostEqual(split.labels.mean(), 0.0552, places=4)

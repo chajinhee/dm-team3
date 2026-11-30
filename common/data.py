@@ -8,7 +8,7 @@
 
 두 가지 읽기 방법
   - load_split(folder, "test1")  : 요청한 파일만 읽는다. 개발 단계에서 test2 를 건드리지 않아야 할 때 쓴다.
-                                   기본으로 SHA-256 을 팀 기록(common.config.HAI_SHA256)과 대조한다.
+                                   기본으로 SHA-256 을 팀 기록(common.hashes.HAI_SHA256)과 대조한다.
   - load_and_check(folder)       : 기본 5개 파일을 한꺼번에 읽는다 (원본 run.py 와 같은 동작, test2 포함).
 """
 
@@ -21,7 +21,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from common.config import HAI_COMMIT, HAI_FILES, HAI_SHA256, N_VARIABLES
+from common.config import HAI_COMMIT, HAI_FILES, N_VARIABLES
+from common.hashes import HAI_SHA256
 
 DOWNLOAD_URL = "https://media.githubusercontent.com/media/icsdataset/hai/{commit}/hai-23.05/{name}"
 CHUNK_BYTES = 1048576  # 다운로드·해시 계산 때 한 번에 처리하는 크기 (1 MiB)
@@ -171,7 +172,7 @@ def load_split(folder: Path, split: str, columns: list[str] | None = None, check
     - train 이면 hai-{split}.csv 하나, test 면 hai-{split}.csv 와 label-{split}.csv 두 개만 읽는다.
       그래서 load_split(folder, "test1") 은 test2 파일을 열지 않는다 (개발 단계 누출 방지).
     - columns 를 주면 변수 이름·순서가 같은지 확인한다 (보통 train1 의 columns 를 넘긴다).
-    - check_hash=True 면 common.config.HAI_SHA256 과 대조한다. 기록이 없는 파일은 check_hash=False 로 읽는다.
+    - check_hash=True 면 common.hashes.HAI_SHA256 과 대조한다. 기록이 없는 파일은 check_hash=False 로 읽는다.
     """
     folder = Path(folder)
     measure_name = f"hai-{split}.csv"
