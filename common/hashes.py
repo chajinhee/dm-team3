@@ -5,7 +5,7 @@
 동결 검사하는 파일(experiments/run_detection.py 의 source_hashes)이라 내용이 바뀌면
 `--stage final` 이 멈춘다. 그래서 이 파일로 분리하고 config.py 는 동결 당시 내용으로 되돌렸다.
 
-앞의 5개: 보안A 가 2026-11-25 직접 받아 확인 (docs/DATA_HAI.md), 팀원 기록과도 일치.
+앞의 5개: 보안A 가 2026-11-25 직접 받아 확인, 팀원 기록과도 일치.
 train2·train4: PR #4 (detection/data_hashes.json) 의 값.
 """
 

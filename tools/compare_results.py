@@ -1,6 +1,6 @@
 """리팩터링 전후 결과 폴더를 비교한다. 실행 시간 열은 무시하고, 나머지 값이 같은지 확인한다.
 
-작성: Claude Code (본인 요청). docs/REFACTOR_GUIDE.md 의 검증 단계에서 사용한다.
+작성: Claude Code (본인 요청). 코드 정리 전후 결과가 같은지 확인할 때 사용한다.
 
 사용법 (dm-team3 폴더에서):
     python -m tools.compare_results <수정 전 결과 폴더> <수정 후 결과 폴더>

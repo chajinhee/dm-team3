@@ -23,7 +23,7 @@
 ## Repository layout
 
 ```
-common/                      팀 공통: 설정·해시(config), 데이터 확보·검증(data), 정규화(preprocess), 60초 창(windows)
+common/                      팀 공통: 설정(config), 파일 해시(hashes), 데이터 확보·검증(data), 정규화(preprocess), 60초 창(windows)
 detection/                   이상 탐지: PCA, K-means(k-means++), 시차 잔차, 후처리, 평가 지표
 patterns/                    패턴 해석: Apriori, 연관 규칙, PCY, 센서 → 거래 변환
 retrieval/                   사례 검색: MinHash 서명, LSH 색인, 검색
@@ -41,8 +41,8 @@ results/
   patterns/                  패턴 결과·그림
   retrieval/                 검색 결과
 tools/                       결과 비교 도구 (실행 시간 열 제외)
-docs/                        데이터 기록, 파트별 설명·AI 사용 기록, 보고서 초안
-report/draft_v1/             팀 원본 보고서 초안 (참고용, 옛 수치 포함)
+docs/                        파트별 설명, AI 사용 기록, 탐지 동결 프로토콜, 보고서 보안A 초안
+REFERENCES.md                참고문헌 (IEEE)
 data/                        원본 데이터 (저장소에 포함하지 않음, .gitignore)
 ```
 
@@ -60,7 +60,7 @@ data/                        원본 데이터 (저장소에 포함하지 않음,
 | `hai-test2.csv`, `label-test2.csv` | 전체 (최종 평가·검색 질의) |
 | `hai-train2.csv`, `hai-train4.csv` | 탐지 v6 만 |
 
-- 원본은 재배포하지 않습니다. 파일별 SHA-256 은 `common/hashes.py` 와 [docs/DATA_HAI.md](docs/DATA_HAI.md) 에 있고, 코드가 읽을 때마다 대조합니다.
+- 원본은 재배포하지 않습니다. 파일별 SHA-256 은 `common/hashes.py` 에 있고, 코드가 읽을 때마다 대조합니다.
 - `label-test2.csv` 는 timestamp 가 분 단위로만 기록되어 있어 timestamp 로 합칠 수 없습니다. 코드는 행 수, 분 단위 시각, 1초 연속성을 검사한 뒤 행 순서로 대응시킵니다 (`common/data.py`).
 
 7개 파일 모두 받기 (약 600 MB, 해시 확인 포함):
@@ -125,7 +125,7 @@ python -m experiments.run_retrieval --data data --out results/retrieval
 ## References and external code
 
 - 데이터: 위 HAI 원제공자.
-- 알고리즘: SCE331 강의자료 (DM_03 빈발 항목집합, DM_05 군집, DM_06 차원 축소, MinHash·LSH), 파트별 참고문헌은 [docs/report_securityA_draft.md](docs/report_securityA_draft.md), [docs/DETECTION_README.md](docs/DETECTION_README.md), [report/draft_v1/REFERENCES.md](report/draft_v1/REFERENCES.md).
+- 알고리즘: SCE331 강의자료 (DM_03 빈발 항목집합, DM_05 군집, DM_06 차원 축소, MinHash·LSH), 파트별 참고문헌은 [docs/report_securityA_draft.md](docs/report_securityA_draft.md), [docs/DETECTION_README.md](docs/DETECTION_README.md), [REFERENCES.md](REFERENCES.md).
 - 외부 알고리즘 코드는 사용하지 않았습니다.
 
 ## AI-use statement
