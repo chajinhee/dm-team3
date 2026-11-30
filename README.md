@@ -118,4 +118,4 @@ python -m experiments.make_figures
 
 보안A 파트는 Anthropic Claude Code (claude-opus-5-5) 의 도움을 받았습니다 (2026-11-25~27). 파일별 내역과 검증 방법은 [docs/AI_USE_apriori_pcy.md](docs/AI_USE_apriori_pcy.md) 에 있습니다. [팀 입력: 다른 파트의 AI 사용]
 
-보안B 파트는 Claude Opus 5.5와 GPT-6.2 Astra의 도움을 받았습니다 (2026-11-20~27). 
+보안B 파트는 Claude Opus 5.5와 GPT-6.2 Astra의 도움을 받았습니다 (2026-11-20~27). 60초 시간 창과 HIGH, LOW 항목 집합을 구성하는 방법을 정리하고, 정확 Jaccard·MinHash·LSH 검색 코드의 초안 작성에 AI를 사용했습니다. 원본 run.py를 확보하는 방법과 검색 결과 비교 절차는 [보안 B 검증 문서](docs/SECURITY_B_VERIFY.md)에 정리했습니다.
